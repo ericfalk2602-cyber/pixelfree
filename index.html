@@ -1,1 +1,498 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PIXELFREE - Play free online games anywhere, anytime.">
+<title>PIXELFREE | Free Online Games</title>
+
+<style>
+:root {
+  --bg: #0b0b10;
+  --panel: #14141e;
+  --purple: #8957ff;
+  --text: #ffffff;
+  --muted: #9292a3;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  border-bottom: 1px solid #252533;
+  background: #101018;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+nav a {
+  color: #b7b7c5;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+nav a:hover {
+  color: white;
+}
+
+.lang {
+  background: #222230;
+  color: white;
+  border: 1px solid #38384a;
+  padding: 9px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.hero {
+  padding: 65px 6% 45px;
+  background:
+    radial-gradient(ellipse at 80% 20%, #38206a 0%, transparent 45%),
+    linear-gradient(120deg, #151321, #0b0b10);
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5vw, 55px);
+  margin-bottom: 15px;
+  max-width: 650px;
+  line-height: 1.1;
+}
+
+.hero h1 span {
+  color: var(--purple);
+}
+
+.hero p {
+  color: var(--muted);
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+.search {
+  display: flex;
+  max-width: 570px;
+  background: #1c1c29;
+  border: 1px solid #383849;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 16px;
+  color: white;
+  font-size: 15px;
+}
+
+.search button {
+  border: none;
+  background: var(--purple);
+  color: white;
+  padding: 0 23px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+main {
+  padding: 35px 6% 70px;
+}
+
+.categories {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 28px;
+}
+
+.category {
+  background: #171722;
+  border: 1px solid #30303e;
+  color: #c5c5d1;
+  padding: 11px 19px;
+  border-radius: 25px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.category.active,
+.category:hover {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: white;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 10px 0 24px;
+}
+
+.section-title h2 {
+  font-size: 23px;
+}
+
+.section-title span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.game {
+  background: var(--panel);
+  border: 1px solid #272735;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: transform .2s, border-color .2s;
+}
+
+.game:hover {
+  transform: translateY(-5px);
+  border-color: var(--purple);
+}
+
+.cover {
+  height: 155px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+  background: linear-gradient(135deg, #282044, #171b35);
+}
+
+.game:nth-child(2) .cover {
+  background: linear-gradient(135deg, #173c4c, #202044);
+}
+
+.game:nth-child(3) .cover {
+  background: linear-gradient(135deg, #492b37, #251b42);
+}
+
+.game:nth-child(4) .cover {
+  background: linear-gradient(135deg, #314329, #242044);
+}
+
+.game-info {
+  padding: 15px;
+}
+
+.game-info h3 {
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.game-info p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.play {
+  width: 100%;
+  border: none;
+  background: #29233e;
+  color: #c6adff;
+  padding: 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.play:hover {
+  background: var(--purple);
+  color: white;
+}
+
+.empty {
+  display: none;
+  color: var(--muted);
+  padding: 30px 0;
+}
+
+footer {
+  border-top: 1px solid #252533;
+  padding: 28px 6%;
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+@media(max-width: 900px) {
+  .games {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media(max-width: 600px) {
+  header {
+    padding: 0 5%;
+  }
+  nav {
+    gap: 12px;
+  }
+  nav a {
+    display: none;
+  }
+  .hero {
+    padding: 50px 5% 35px;
+  }
+  main {
+    padding: 28px 5% 50px;
+  }
+  .cover {
+    height: 120px;
+  }
+  .games {
+    gap: 12px;
+  }
+  footer {
+    padding: 25px 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">PIXEL<span>FREE</span></div>
+
+  <nav>
+    <a href="#home" id="navHome">Início</a>
+    <a href="#games" id="navGames">Jogos</a>
+    <button class="lang" onclick="toggleLanguage()" id="language">EN</button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1 id="headline">Seu universo de jogos <span>gratuitos.</span></h1>
+
+  <p id="subtitle">
+    Descubra novos jogos, divirta-se e jogue diretamente no seu navegador.
+  </p>
+
+  <div class="search">
+    <input id="searchInput" type="text"
+      placeholder="Pesquisar jogos..."
+      oninput="filterGames()">
+    <button onclick="filterGames()" id="searchButton">Buscar</button>
+  </div>
+</section>
+
+<main id="games">
+
+  <div class="categories" id="categories">
+    <button class="category active" data-category="all" onclick="selectCategory(this)">Todos</button>
+    <button class="category" data-category="action" onclick="selectCategory(this)">Ação</button>
+    <button class="category" data-category="racing" onclick="selectCategory(this)">Corrida</button>
+    <button class="category" data-category="sports" onclick="selectCategory(this)">Esportes</button>
+    <button class="category" data-category="puzzle" onclick="selectCategory(this)">Puzzle</button>
+    <button class="category" data-category="adventure" onclick="selectCategory(this)">Aventura</button>
+  </div>
+
+  <div class="section-title">
+    <h2 id="sectionHeading">Jogos em destaque</h2>
+    <span id="gameCount">4 jogos</span>
+  </div>
+
+  <div class="games" id="gameGrid">
+
+    <article class="game" data-category="action" data-name="Neon Battle">
+      <div class="cover">⚔️</div>
+      <div class="game-info">
+        <h3>Neon Battle</h3>
+        <p data-pt="Ação • Combate" data-en="Action • Combat">Ação • Combate</p>
+        <button class="play" onclick="demoGame('Neon Battle')" data-pt="Em breve" data-en="Coming soon">Em breve</button>
+      </div>
+    </article>
+
+    <article class="game" data-category="racing" data-name="Speed Racing">
+      <div class="cover">🏎️</div>
+      <div class="game-info">
+        <h3>Speed Racing</h3>
+        <p data-pt="Corrida • Velocidade" data-en="Racing • Speed">Corrida • Velocidade</p>
+        <button class="play" onclick="demoGame('Speed Racing')" data-pt="Em breve" data-en="Coming soon">Em breve</button>
+      </div>
+    </article>
+
+    <article class="game" data-category="sports" data-name="Football Stars">
+      <div class="cover">⚽</div>
+      <div class="game-info">
+        <h3>Football Stars</h3>
+        <p data-pt="Esportes • Futebol" data-en="Sports • Football">Esportes • Futebol</p>
+        <button class="play" onclick="demoGame('Football Stars')" data-pt="Em breve" data-en="Coming soon">Em breve</button>
+      </div>
+    </article>
+
+    <article class="game" data-category="puzzle" data-name="Mind Blocks">
+      <div class="cover">🧩</div>
+      <div class="game-info">
+        <h3>Mind Blocks</h3>
+        <p data-pt="Puzzle • Estratégia" data-en="Puzzle • Strategy">Puzzle • Estratégia</p>
+        <button class="play" onclick="demoGame('Mind Blocks')" data-pt="Em breve" data-en="Coming soon">Em breve</button>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="empty" id="emptyMessage">
+    Nenhum jogo encontrado.
+  </div>
+
+</main>
+
+<footer>
+  <div>© 2026 PIXELFREE. All rights reserved.</div>
+  <div id="footerText">Seu próximo jogo começa aqui.</div>
+</footer>
+
+<script>
+let currentLanguage = "pt";
+let currentCategory = "all";
+
+function filterGames() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const cards = document.querySelectorAll(".game");
+  let count = 0;
+
+  cards.forEach(card => {
+    const name = card.dataset.name.toLowerCase();
+    const category = card.dataset.category;
+
+    const matchesSearch = name.includes(search);
+    const matchesCategory =
+      currentCategory === "all" || category === currentCategory;
+
+    const visible = matchesSearch && matchesCategory;
+
+    card.style.display = visible ? "" : "none";
+
+    if (visible) count++;
+  });
+
+  document.getElementById("gameCount").textContent =
+    currentLanguage === "pt" ? count + " jogos" : count + " games";
+
+  document.getElementById("emptyMessage").style.display =
+    count === 0 ? "block" : "none";
+}
+
+function selectCategory(button) {
+  document.querySelectorAll(".category").forEach(item =>
+    item.classList.remove("active")
+  );
+
+  button.classList.add("active");
+  currentCategory = button.dataset.category;
+  filterGames();
+}
+
+function demoGame(name) {
+  alert(
+    currentLanguage === "pt"
+      ? name + ": este jogo ainda será integrado ao portal!"
+      : name + ": this game will be integrated soon!"
+  );
+}
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "pt" ? "en" : "pt";
+
+  document.documentElement.lang =
+    currentLanguage === "pt" ? "pt-BR" : "en";
+
+  const pt = currentLanguage === "pt";
+
+  document.getElementById("language").textContent = pt ? "EN" : "PT";
+
+  document.getElementById("navHome").textContent = pt ? "Início" : "Home";
+  document.getElementById("navGames").textContent = pt ? "Jogos" : "Games";
+
+  document.getElementById("headline").innerHTML = pt
+    ? "Seu universo de jogos <span>gratuitos.</span>"
+    : "Your universe of <span>free games.</span>";
+
+  document.getElementById("subtitle").textContent = pt
+    ? "Descubra novos jogos, divirta-se e jogue diretamente no seu navegador."
+    : "Discover new games, have fun and play directly in your browser.";
+
+  document.getElementById("searchInput").placeholder =
+    pt ? "Pesquisar jogos..." : "Search games...";
+
+  document.getElementById("searchButton").textContent =
+    pt ? "Buscar" : "Search";
+
+  document.getElementById("sectionHeading").textContent =
+    pt ? "Jogos em destaque" : "Featured games";
+
+  document.getElementById("footerText").textContent =
+    pt ? "Seu próximo jogo começa aqui." : "Your next game starts here.";
+
+  document.querySelectorAll(".category").forEach(button => {
+    const translations = {
+      all: ["Todos", "All"],
+      action: ["Ação", "Action"],
+      racing: ["Corrida", "Racing"],
+      sports: ["Esportes", "Sports"],
+      puzzle: ["Puzzle", "Puzzle"],
+      adventure: ["Aventura", "Adventure"]
+    };
+
+    button.textContent = translations[button.dataset.category][pt ? 0 : 1];
+  });
+
+  document.querySelectorAll("[data-pt]").forEach(element => {
+    element.textContent = element.dataset[pt ? "pt" : "en"];
+  });
+
+  filterGames();
+}
+
+filterGames();
+</script>
+
+</body>
+</html>
+
