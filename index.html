@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="PIXELFREE - Seu universo digital começa aqui.">
+<meta name="description" content="PIXELFREE - Jogos gratuitos de zumbis para jogar online.">
 <meta name="theme-color" content="#0b0b10">
-<title>PIXELFREE | Universo Digital</title>
+<title>PIXELFREE | Jogos de Zumbis</title>
 <!-- Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JQJDJEF4GH"></script>
 <script>
@@ -14,7 +14,6 @@
   gtag('js', new Date());
   gtag('config', 'G-JQJDJEF4GH');
 </script>
-</head>
 <style>
 :root {
   --bg: #0b0b10;
@@ -429,52 +428,56 @@ footer {
     font-size: 15px;
   }
 }
-</style>
-<body>
 
+.hero { padding-bottom: 42px; }
+.hero p { max-width: 760px; }
+.catalog-section { padding: 34px 6% 70px; }
+.catalog-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:22px; }
+.catalog-heading h2 { font-size: clamp(22px, 3vw, 30px); margin-bottom:8px; }
+.catalog-heading p { color:var(--muted); line-height:1.6; }
+.catalog-tag { color:#c6adff; background:#211a35; border:1px solid #46336d; border-radius:30px; padding:8px 13px; font-size:12px; white-space:nowrap; }
+#wgp-widget { width:100%; min-height:420px; color:var(--text); }
+.site-note { color:var(--muted); font-size:12px; margin-top:20px; line-height:1.6; }
+@media(max-width:600px) {
+  .catalog-section { padding:28px 5% 50px; }
+  .catalog-heading { align-items:flex-start; flex-direction:column; }
+}
+</style>
+</head>
+<body>
 <header>
   <div class="logo">PIXEL<span>FREE</span></div>
   <nav>
     <a href="#home" id="navHome">Início</a>
-    <a href="#about" id="navAbout">Sobre</a>
-    <button class="lang" onclick="toggleLanguage()" id="language">EN</button>
+    <a href="#jogos" id="navGames">Jogos</a>
+    <button class="lang" onclick="toggleLanguage()" id="language" type="button">EN</button>
   </nav>
 </header>
 
 <section class="hero" id="home">
   <div class="hero-content">
-    <div class="eyebrow" id="eyebrow">PIXELFREE • UNIVERSO DIGITAL</div>
-    <h1 id="headline">Seu universo digital <span>começa aqui.</span></h1>
-    <p id="subtitle">Estamos preparando uma nova experiência. Em breve, você poderá descobrir tudo o que a PIXELFREE está construindo.</p>
+    <div class="eyebrow" id="eyebrow">PIXELFREE • JOGOS GRATUITOS</div>
+    <h1 id="headline">Entre no mundo <span>dos zumbis.</span></h1>
+    <p id="subtitle">Explore nossa seleção de jogos de zumbis. Escolha seu desafio e jogue diretamente pelo PIXELFREE.</p>
   </div>
 </section>
 
-<section class="intro" id="about">
-  <h2 id="aboutHeading">Uma nova fase da PIXELFREE</h2>
-  <p id="aboutText">A PIXELFREE está evoluindo. Estamos trabalhando para construir uma plataforma com identidade própria, tecnologia e experiências digitais. Volte em breve para acompanhar as novidades.</p>
-</section>
+<main class="catalog-section" id="jogos">
+  <div class="catalog-heading">
+    <div>
+      <h2 id="catalogTitle">Jogos de zumbis</h2>
+      <p id="catalogDescription">Uma seleção de jogos para sobreviver, explorar e enfrentar hordas de zumbis.</p>
+    </div>
+    <span class="catalog-tag" id="catalogTag">CATÁLOGO PIXELFREE</span>
+  </div>
 
-<section class="feature-grid" aria-label="PIXELFREE">
-  <article class="feature">
-    <div class="feature-mark">✦</div>
-    <h3 id="feature1Title">Uma nova experiência</h3>
-    <p id="feature1Text">Uma plataforma em desenvolvimento, pensada para oferecer uma experiência simples e moderna.</p>
-  </article>
-  <article class="feature">
-    <div class="feature-mark">◈</div>
-    <h3 id="feature2Title">Identidade própria</h3>
-    <p id="feature2Text">Visual marcante, navegação clara e a personalidade digital da PIXELFREE.</p>
-  </article>
-  <article class="feature">
-    <div class="feature-mark">⌁</div>
-    <h3 id="feature3Title">Novidades em breve</h3>
-    <p id="feature3Text">Este espaço será atualizado conforme os próximos projetos forem lançados.</p>
-  </article>
-</section>
+  <div id="wgp-widget"></div>
+  <p class="site-note" id="siteNote">Os jogos são disponibilizados por meio da integração do Playground WG. Cada jogo permanece sujeito às condições e aos anúncios da plataforma fornecedora.</p>
+</main>
 
 <footer>
-  <div>© 2026 PIXELFREE. All rights reserved.</div>
-  <div id="footerText">Seu próximo capítulo começa aqui.</div>
+  <div>© 2026 PIXELFREE. Todos os direitos reservados.</div>
+  <div id="footerText">Seu universo de jogos começa aqui.</div>
 </footer>
 
 <script>
@@ -487,39 +490,36 @@ function toggleLanguage() {
   document.documentElement.lang = pt ? "pt-BR" : "en";
   document.getElementById("language").textContent = pt ? "EN" : "PT";
   document.getElementById("navHome").textContent = pt ? "Início" : "Home";
-  document.getElementById("navAbout").textContent = pt ? "Sobre" : "About";
-  document.getElementById("eyebrow").textContent =
-    pt ? "PIXELFREE • UNIVERSO DIGITAL" : "PIXELFREE • DIGITAL UNIVERSE";
+  document.getElementById("navGames").textContent = pt ? "Jogos" : "Games";
+  document.getElementById("eyebrow").textContent = pt ? "PIXELFREE • JOGOS GRATUITOS" : "PIXELFREE • FREE GAMES";
   document.getElementById("headline").innerHTML = pt
-    ? "Seu universo digital <span>começa aqui.</span>"
-    : "Your digital universe <span>starts here.</span>";
+    ? "Entre no mundo <span>dos zumbis.</span>"
+    : "Enter the world <span>of zombies.</span>";
   document.getElementById("subtitle").textContent = pt
-    ? "Estamos preparando uma nova experiência. Em breve, você poderá descobrir tudo o que a PIXELFREE está construindo."
-    : "We are preparing a new experience. Soon, you will be able to discover everything PIXELFREE is building.";
-  document.getElementById("aboutHeading").textContent =
-    pt ? "Uma nova fase da PIXELFREE" : "A new chapter for PIXELFREE";
-  document.getElementById("aboutText").textContent = pt
-    ? "A PIXELFREE está evoluindo. Estamos trabalhando para construir uma plataforma com identidade própria, tecnologia e experiências digitais. Volte em breve para acompanhar as novidades."
-    : "PIXELFREE is evolving. We are working to build a platform with its own identity, technology and digital experiences. Come back soon for updates.";
-  document.getElementById("feature1Title").textContent =
-    pt ? "Uma nova experiência" : "A new experience";
-  document.getElementById("feature1Text").textContent = pt
-    ? "Uma plataforma em desenvolvimento, pensada para oferecer uma experiência simples e moderna."
-    : "A platform in development, designed to offer a simple and modern experience.";
-  document.getElementById("feature2Title").textContent =
-    pt ? "Identidade própria" : "Our own identity";
-  document.getElementById("feature2Text").textContent = pt
-    ? "Visual marcante, navegação clara e a personalidade digital da PIXELFREE."
-    : "Distinctive visuals, clear navigation and the digital personality of PIXELFREE.";
-  document.getElementById("feature3Title").textContent =
-    pt ? "Novidades em breve" : "Coming soon";
-  document.getElementById("feature3Text").textContent = pt
-    ? "Este espaço será atualizado conforme os próximos projetos forem lançados."
-    : "This space will be updated as new projects are launched.";
-  document.getElementById("footerText").textContent =
-    pt ? "Seu próximo capítulo começa aqui." : "Your next chapter starts here.";
+    ? "Explore nossa seleção de jogos de zumbis. Escolha seu desafio e jogue diretamente pelo PIXELFREE."
+    : "Explore our selection of zombie games. Choose your challenge and play directly on PIXELFREE.";
+  document.getElementById("catalogTitle").textContent = pt ? "Jogos de zumbis" : "Zombie games";
+  document.getElementById("catalogDescription").textContent = pt
+    ? "Uma seleção de jogos para sobreviver, explorar e enfrentar hordas de zumbis."
+    : "A selection of games to survive, explore and fight zombie hordes.";
+  document.getElementById("catalogTag").textContent = pt ? "CATÁLOGO PIXELFREE" : "PIXELFREE CATALOG";
+  document.getElementById("siteNote").textContent = pt
+    ? "Os jogos são disponibilizados por meio da integração do Playground WG. Cada jogo permanece sujeito às condições e aos anúncios da plataforma fornecedora."
+    : "Games are provided through the Playground WG integration. Each game remains subject to the provider platform's terms and advertisements.";
+  document.getElementById("footerText").textContent = pt
+    ? "Seu universo de jogos começa aqui."
+    : "Your gaming universe starts here.";
 }
 </script>
 
+<script
+  src="https://www.wgplayground.com/public/widget.js"
+  data-container="#wgp-widget"
+  data-games="26d0e0f03fced40f1c6edd51eb8e498a,fe4f5ed0fd63faac977989f1f950d117,d161a427f8f6c83deaf41564ac67790b,2136ea7ef35d3c818e9c8ed0f67a9c1b,87ee23d7302e1804a791e93a30517501,a13f875698d11c23ab890d3dfc2663ba,41c075e579951dfcbdb21b7fd9a6ed16,60689d5ae0f5ba2ad09c6ec598efbc6f,0fb54798d21ae705642757e5a3c8bb24,46970ab696bac6fe042e2e4bf7dd6ff7,11654fdc075462887135cf3c6d141f5c,fecd18f243385f9c3c81c202a48ef11f,74207f0d7f8fcdd86de3777314d58980,c1a39dd6996b63807a6058f7022aaf35,fe9e0ab46a5b39081718e4b9eea8ed49,5142388b5a0608bcc1b1f8dd802aab6a,2df70a3ea920d50e8093859c23b3501b,2ca9b6b29bb24005985b01550eae1913,a3c9a60c726ed87db06d79c7f909c9c2,95438f3ca37a5d3f346bc12477f2a5ba,01c5da20165b9467b6f41cba445fbbfa,f674c82365348affd05203106b267c68,1bc4c2a46db8c00c0b00e49d9e921103,c91d8be56cc7529b546e968ea3abc426"
+  data-layout="grid-4x2"
+  data-caption="title-cat"
+  data-title="Jogos de zumbis"
+  async>
+</script>
 </body>
 </html>
