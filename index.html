@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="PIXELFREE — jogos gratuitos para jogar diretamente no site.">
 <meta name="theme-color" content="#0b0b10">
-<title>PIXELFREE | Jogos de Zumbis</title>
-<!-- Google Analytics 4 -->
+<title>PIXELFREE | Jogos grátis</title>
+<!-- Google Analytics 4 — mantido -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JQJDJEF4GH"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -17,6 +17,7 @@
 <style>
 :root{--bg:#0b0b10;--panel:#14141e;--purple:#8957ff;--text:#fff;--muted:#9292a3}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
 header{min-height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid #252533;background:#101018}
 .logo{font-size:27px;font-weight:900;letter-spacing:-1.5px}.logo span{color:var(--purple)}
@@ -26,37 +27,80 @@ nav{display:flex;align-items:center;gap:24px}nav a{color:#b7b7c5;text-decoration
 h1{font-size:clamp(34px,5vw,55px);line-height:1.1;max-width:760px;margin-bottom:16px}h1 span{color:var(--purple)}
 .hero p{color:var(--muted);line-height:1.7;max-width:720px}
 main{padding:38px 6% 75px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}.section-head h2{font-size:26px;margin-bottom:8px}.section-head p{color:var(--muted);line-height:1.6}.tag{white-space:nowrap;color:#c6adff;background:#211a35;border:1px solid #46336d;border-radius:30px;padding:8px 13px;font-size:12px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1;min-width:220px;background:#1c1c29;border:1px solid #383849;border-radius:9px;padding:13px 15px;color:#fff;font-size:14px;outline:none}
+.search:focus{border-color:var(--purple)}
+.filters{display:flex;gap:9px;overflow-x:auto;padding:2px 0 18px}
+.filter{white-space:nowrap;border:1px solid #353346;border-radius:30px;background:#171621;color:#c9c6d5;padding:9px 14px;cursor:pointer}
+.filter.ativo,.filter:hover{background:var(--purple);border-color:var(--purple);color:white}
 .games{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.game{background:var(--panel);border:1px solid #292738;border-radius:13px;overflow:hidden;transition:.2s;min-width:0}.game:hover{transform:translateY(-4px);border-color:var(--purple)}
-.cover{height:145px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#54318a,#191526 72%);font-size:50px}
-.info{padding:14px}.info h3{font-size:15px;margin-bottom:7px}.info p{font-size:12px;color:var(--muted);margin-bottom:13px}
-.play{width:100%;border:0;border-radius:7px;padding:11px;background:#29233e;color:#d8c8ff;font-weight:bold;cursor:pointer}.play:hover{background:var(--purple);color:#fff}
-.note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:22px}
+.game{background:var(--panel);border:1px solid #292738;border-radius:13px;overflow:hidden;transition:.2s;min-width:0}
+.game:hover{transform:translateY(-4px);border-color:var(--purple)}
+.cover{height:150px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#54318a,#191526 72%);overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .emoji{font-size:50px}
+.info{padding:14px}.info h3{font-size:15px;margin-bottom:7px;min-height:34px}.info p{font-size:12px;color:var(--muted);margin-bottom:13px;text-transform:capitalize}
+.play{width:100%;border:0;border-radius:7px;padding:11px;background:#29233e;color:#d8c8ff;font-weight:bold;cursor:pointer}
+.play:hover{background:var(--purple);color:#fff}
+.status{color:var(--muted);font-size:14px;padding:22px 0;line-height:1.6}
+.note{font-size:12px;color:var(--muted);line-height:1.7;margin-top:24px}
 footer{border-top:1px solid #252533;padding:27px 6%;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.player{display:none;position:fixed;inset:0;z-index:9999;background:rgba(5,5,10,.98);padding:18px;align-items:center;justify-content:center}.player.aberto{display:flex}.player-inner{width:min(1250px,100%)}
-.player-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.player-top h2{font-size:18px}.close{border:0;background:var(--purple);color:#fff;padding:11px 17px;border-radius:7px;font-weight:bold;cursor:pointer}
-.frame{height:min(78vh,760px);background:#000;border-radius:10px;overflow:hidden}.frame iframe{width:100%;height:100%;border:0;display:block}
+.player{display:none;position:fixed;inset:0;z-index:9999;background:rgba(5,5,10,.98);padding:18px;align-items:center;justify-content:center}
+.player.aberto{display:flex}.player-inner{width:min(1250px,100%)}
+.player-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.player-top h2{font-size:18px}.close{border:0;background:var(--purple);color:#fff;padding:11px 17px;border-radius:7px;font-weight:bold;cursor:pointer}
+.frame{height:min(78vh,760px);background:#000;border-radius:10px;overflow:hidden}
+.frame iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:900px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){header{padding:0 5%;min-height:68px}nav{gap:12px}nav a{font-size:12px}.hero{padding:48px 5% 36px}main{padding:28px 5% 55px}.section-head{align-items:flex-start;flex-direction:column}.cover{height:115px}.games{gap:12px}.info{padding:11px}.info h3{font-size:13px}.player{padding:9px}.frame{height:76vh}.player-top h2{font-size:14px}}
+@media(max-width:600px){header{padding:0 5%;min-height:68px}nav{gap:12px}.hero{padding:48px 5% 36px}main{padding:28px 5% 55px}.section-head{align-items:flex-start;flex-direction:column}.cover{height:115px}.games{gap:12px}.info{padding:11px}.info h3{font-size:13px}.player{padding:9px}.frame{height:76vh}.player-top h2{font-size:14px}}
 </style>
 </head>
 <body>
 <header><div class="logo">PIXEL<span>FREE</span></div><nav><a href="#inicio">Início</a><a href="#jogos">Jogos</a></nav></header>
-<section class="hero" id="inicio"><div class="eyebrow">PIXELFREE • JOGOS GRATUITOS</div><h1>Entre no mundo <span>dos zumbis.</span></h1><p>Escolha um jogo e comece a jogar sem sair do PIXELFREE. Para voltar ao catálogo, basta fechar a janela do jogo.</p></section>
-<main id="jogos"><div class="section-head"><div><h2>Jogos de zumbis</h2><p>Escolha seu desafio e jogue diretamente nesta página.</p></div><span class="tag">CATÁLOGO PIXELFREE</span></div>
-<div class="games" id="lista-jogos"></div>
-<p class="note">Os jogos são carregados de forma incorporada a partir da plataforma fornecedora. Os arquivos originais permanecem hospedados pelo fornecedor; o visitante continua navegando no PIXELFREE enquanto joga. A disponibilidade e as regras de cada jogo dependem do fornecedor.</p></main>
-<footer><div>© 2026 PIXELFREE. Todos os direitos reservados.</div><div>Seu universo de jogos começa aqui.</div></footer>
-<div class="player" id="janela-jogo" role="dialog" aria-modal="true" aria-label="Área do jogo"><div class="player-inner"><div class="player-top"><h2 id="titulo-jogo">Jogo</h2><button class="close" type="button" onclick="fecharJogo()">Fechar jogo ✕</button></div><div class="frame"><iframe id="quadro-jogo" title="Jogo selecionado" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div></div>
+<section class="hero" id="inicio">
+  <div class="eyebrow">PIXELFREE • JOGOS GRATUITOS</div>
+  <h1>Seu universo <span>de jogos.</span></h1>
+  <p>Escolha um jogo e divirta-se. Os jogos abrem nesta própria página, sem levar você para fora do PIXELFREE.</p>
+</section>
+<main id="jogos">
+  <div class="section-head"><div><h2>Catálogo de jogos</h2><p>Pesquise, escolha e comece a jogar.</p></div><span class="tag" id="contador">CARREGANDO JOGOS</span></div>
+  <div class="tools"><input class="search" id="busca" type="search" placeholder="Buscar jogo..." aria-label="Buscar jogo"></div>
+  <div class="filters" id="filtros"></div>
+  <div class="games" id="lista-jogos"></div>
+  <div class="status" id="status">Carregando catálogo de jogos...</div>
+  <p class="note">Os jogos são exibidos dentro do PIXELFREE por meio de quadros incorporados. Os arquivos originais continuam hospedados pela plataforma fornecedora. O PIXELFREE não copia nem redistribui os arquivos dos jogos.</p>
+</main>
+<footer><div>© 2026 PIXELFREE. Todos os direitos reservados.</div><div>Seu próximo jogo começa aqui.</div></footer>
+<div class="player" id="janela-jogo" role="dialog" aria-modal="true" aria-label="Área do jogo">
+  <div class="player-inner">
+    <div class="player-top"><h2 id="titulo-jogo">Jogo</h2><button class="close" type="button" onclick="fecharJogo()">Fechar jogo ✕</button></div>
+    <div class="frame"><iframe id="quadro-jogo" title="Jogo selecionado" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  </div>
+</div>
 <script>
-const jogos=[
-'26d0e0f03fced40f1c6edd51eb8e498a','fe4f5ed0fd63faac977989f1f950d117','d161a427f8f6c83deaf41564ac67790b','2136ea7ef35d3c818e9c8ed0f67a9c1b','87ee23d7302e1804a791e93a30517501','a13f875698d11c23ab890d3dfc2663ba','41c075e579951dfcbdb21b7fd9a6ed16','60689d5ae0f5ba2ad09c6ec598efbc6f','0fb54798d21ae705642757e5a3c8bb24','46970ab696bac6fe042e2e4bf7dd6ff7','11654fdc075462887135cf3c6d141f5c','fecd18f243385f9c3c81c202a48ef11f','74207f0d7f8fcdd86de3777314d58980','c1a39dd6996b63807a6058f7022aaf35','fe9e0ab46a5b39081718e4b9eea8ed49','5142388b5a0608bcc1b1f8dd802aab6a','2df70a3ea920d50e8093859c23b3501b','2ca9b6b29bb24005985b01550eae1913','a3c9a60c726ed87db06d79c7f909c9c2','95438f3ca37a5d3f346bc12477f2a5ba','01c5da20165b9467b6f41cba445fbbfa','f674c82365348affd05203106b267c68','1bc4c2a46db8c00c0b00e49d9e921103','c91d8be56cc7529b546e968ea3abc426'
+const FEED='https://gamezipper.com/api/games.json';
+const ORIGEM='pixelfree.pixelfreegames.workers.dev';
+const exemplos=[
+ {slug:'2048',name:'2048 Nebula',emoji:'🌌',category:'puzzle',thumbnail:'',embedUrl:'https://gamezipper.com/2048/'},
+ {slug:'tetris',name:'Tetris Neon Stack',emoji:'🧱',category:'arcade',thumbnail:'',embedUrl:'https://gamezipper.com/tetris/'},
+ {slug:'magic-sort',name:'Magic Sort: Chroma Lab',emoji:'🧪',category:'puzzle',thumbnail:'',embedUrl:'https://gamezipper.com/magic-sort/'},
+ {slug:'saltline',name:'Saltline',emoji:'🌧️',category:'adventure',thumbnail:'',embedUrl:'https://gamezipper.com/saltline/'},
+ {slug:'what-the-water-keeps',name:'What the Water Keeps',emoji:'🌊',category:'adventure',thumbnail:'',embedUrl:'https://gamezipper.com/what-the-water-keeps/'},
+ {slug:'neon-abyss-squad',name:'Neon Abyss Squad',emoji:'👾',category:'arcade',thumbnail:'',embedUrl:'https://gamezipper.com/neon-abyss-squad/'},
+ {slug:'snake',name:'Classic Snake',emoji:'🐍',category:'arcade',thumbnail:'',embedUrl:'https://gamezipper.com/snake/'}
 ];
-const lista=document.getElementById('lista-jogos');
-jogos.forEach((id,i)=>{const card=document.createElement('article');card.className='game';card.innerHTML=`<div class="cover" aria-hidden="true">🧟</div><div class="info"><h3>Desafio zumbi ${String(i+1).padStart(2,'0')}</h3><p>Jogo de sobrevivência</p><button class="play" type="button" onclick="abrirJogo(${i})">Jogar agora</button></div>`;lista.appendChild(card)});
-function abrirJogo(indice){const url='https://play.wgplayground.com/ifr/'+jogos[indice];document.getElementById('titulo-jogo').textContent='Desafio zumbi '+String(indice+1).padStart(2,'0');document.getElementById('quadro-jogo').src=url;document.getElementById('janela-jogo').classList.add('aberto');document.body.style.overflow='hidden';if(typeof gtag==='function')gtag('event','iniciar_jogo',{event_category:'jogos',game_number:indice+1});}
-function fecharJogo(){document.getElementById('janela-jogo').classList.remove('aberto');document.getElementById('quadro-jogo').src='about:blank';document.body.style.overflow='';}
+let todos=[],categoriaAtual='todos';
+const lista=document.getElementById('lista-jogos'),statusEl=document.getElementById('status'),busca=document.getElementById('busca');
+function texto(v){return String(v??'').replace(/[<>]/g,'')}
+function urlDoJogo(j){let base=j.embedUrl||('https://gamezipper.com/'+j.slug+'/');let u=new URL(base);u.searchParams.set('utm_source',ORIGEM);u.searchParams.set('utm_medium','embed');return u.toString()}
+function categorias(){const cats=[...new Set(todos.map(j=>j.category||'outros'))].sort();const area=document.getElementById('filtros');area.innerHTML='';[['todos','Todos'],...cats.map(c=>[c,c.charAt(0).toUpperCase()+c.slice(1)])].forEach(([id,nome])=>{const b=document.createElement('button');b.className='filter'+(categoriaAtual===id?' ativo':'');b.textContent=nome;b.onclick=()=>{categoriaAtual=id;categorias();renderizar()};area.appendChild(b)})}
+function renderizar(){const termo=busca.value.trim().toLowerCase();const itens=todos.filter(j=>(categoriaAtual==='todos'||(j.category||'outros')===categoriaAtual)&&((j.name||j.slug||'').toLowerCase().includes(termo)||(j.tags||[]).join(' ').toLowerCase().includes(termo)));lista.innerHTML='';itens.forEach(j=>{const card=document.createElement('article');card.className='game';const capa=document.createElement('div');capa.className='cover';if(j.thumbnail){const img=document.createElement('img');img.src=j.thumbnail;img.alt='';img.loading='lazy';img.onerror=()=>{capa.innerHTML='<span class="emoji">'+(j.emoji||'🎮')+'</span>'};capa.appendChild(img)}else{const em=document.createElement('span');em.className='emoji';em.textContent=j.emoji||'🎮';capa.appendChild(em)}const info=document.createElement('div');info.className='info';const h=document.createElement('h3');h.textContent=j.name||j.slug;const p=document.createElement('p');p.textContent=j.category||'Jogo';const b=document.createElement('button');b.className='play';b.textContent='Jogar agora';b.onclick=()=>abrirJogo(j);info.append(h,p,b);card.append(capa,info);lista.appendChild(card)});document.getElementById('contador').textContent=itens.length+' JOGOS';statusEl.textContent=itens.length?'':'Nenhum jogo encontrado. Tente outra busca ou categoria.'}
+function abrirJogo(j){document.getElementById('titulo-jogo').textContent=j.name||j.slug;document.getElementById('quadro-jogo').src=urlDoJogo(j);document.getElementById('janela-jogo').classList.add('aberto');document.body.style.overflow='hidden';if(typeof gtag==='function')gtag('event','iniciar_jogo',{event_category:'jogos',game_name:j.name||j.slug,provider:'gamezipper'})}
+function fecharJogo(){document.getElementById('janela-jogo').classList.remove('aberto');document.getElementById('quadro-jogo').src='about:blank';document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')fecharJogo()});
+busca.addEventListener('input',renderizar);
+async function iniciar(){try{const resposta=await fetch(FEED,{cache:'no-store'});if(!resposta.ok)throw new Error('Não foi possível consultar o catálogo.');const dados=await resposta.json();if(!Array.isArray(dados)||!dados.length)throw new Error('O catálogo veio vazio.');todos=dados.filter(j=>j&&j.slug).map(j=>({...j,embedUrl:j.embedUrl||('https://gamezipper.com/'+j.slug+'/')}));statusEl.textContent='Catálogo atualizado automaticamente.'}catch(e){todos=exemplos;statusEl.textContent='Não foi possível atualizar a lista completa agora. Exibindo jogos de teste; os demais podem ser carregados quando o catálogo responder.'}categorias();renderizar()}
+iniciar();
 </script>
 </body>
 </html>
